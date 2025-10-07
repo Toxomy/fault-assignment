@@ -1,0 +1,4 @@
+Strategy,Tests,SuccessRate(%),AvgTime(ms),OracleCorrect
+baseline,2000,88.20,0.0007,1759
+recovery,2000,92.90,0.0006,1959
+nversion,2000,92.90,0.0009,1959

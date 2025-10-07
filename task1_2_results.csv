@@ -1,0 +1,4 @@
+Topology,Nodes,Edges,NodeConnectivity,EdgeConnectivity,AvgEdgeDisjointPaths,ASPL_if_connected,StayConnected_after_1_edge_fail_%,StayConnected_after_1_node_fail_%,StayConnected_avg_%
+Star,8,7,1,1,1,1.75,0.0,89.4,44.7
+Ring,8,8,2,2,2,2.286,100.0,100.0,100.0
+Mesh(k≈3),8,12,3,3,3,1.643,100.0,100.0,100.0

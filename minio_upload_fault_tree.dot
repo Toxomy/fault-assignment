@@ -1,0 +1,30 @@
+digraph FaultTree {
+  rankdir=TB;
+  node [shape=box, style=rounded];
+
+  TOP [shape=doubleoctagon, color=red, label="Upload fails or data is corrupted (visible to client)"];
+  OR1 [shape=diamond, label="OR"];
+  TOP -> OR1;
+
+  // 1) Сеть/сервер
+  OR1 -> "Network drop during part upload";
+  OR1 -> "Timeout / very slow server";
+  OR1 -> "DNS issue / network partition";
+
+  // 2) Неправильные настройки клиента
+  OR1 -> "Active mode / firewall blocks data channel";
+  OR1 -> "No keep-alive on control channel";
+
+  // 3) Кластер/диски
+  OR1 -> "Not enough parity (erasure coding) for current failures";
+  OR1 -> "Healing backlog under ongoing disk/node failures";
+
+  // 4) Повторы и резюмирование на клиенте
+  AND_RESUME [shape=diamond, label="AND"];
+  OR1 -> AND_RESUME;
+  AND_RESUME -> "No local checkpoint (no uploadId/parts saved)";
+  AND_RESUME -> "No per-part retry/backoff";
+
+  // 5) Целостность/верификация
+  OR1 -> "No checksum/ETag verification -> silent corruption";
+}
